@@ -209,4 +209,6 @@ GH_TOKEN=<有 contents:write 的 token> node tools/sync-via-api.mjs <owner> <rep
 | PR 文案与自查清单 | ✅ [market/PR.md](market/PR.md) |
 | 完整操作手册（含仅源码发行 / 加发 npm / 内网私有索引三条路径） | ✅ [market/PUBLISH.md](market/PUBLISH.md) |
 
+收录 PR 已提交：[awesome-dsh-plugin#23363](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23363)，改动为单个 `data/plugins/huangwenjimmy__dsh-session-view.yml`。合并后市场 Discover 里即可搜到，安装命令由仓库地址生成：`dsh plugin --profile web add github:huangwenjimmy/dsh-session-view`。
+
 **待人工决定的三件事**（见 `market/PUBLISH.md` 第 0 节）：公开 GitHub 仓库归属、对外公开源码的授权、以及是走公网收录还是内网 `policy.json` 私有索引。

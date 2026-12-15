@@ -18,7 +18,7 @@
 | PR 文案 | ✅ `market/PR.md` |
 | 公开 GitHub 仓库 | ✅ `huangwenjimmy/dsh-session-view`（公开，单提交 `5170e19e`，本地与远端同一个对象） |
 | GitHub 凭据 | ✅ 经 Git Credential Manager 浏览器登录；本机 `github.com:443` 不稳定，发布走 REST API |
-| 目录 PR | ⬜ 待提交：`market/out/huangwenjimmy__dsh-session-view.yml` 放到 `data/plugins/` |
+| 目录 PR | ✅ [awesome-dsh-plugin#23363](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23363)（open，1 个文件 +7 行；CI `check` 仍在排队） |
 | npm 账号 | ❌ `npm whoami` → `ENEEDAUTH`（可选路径，非必需） |
 
 网络实测：`registry.npmjs.org`、`github.com`、`api.github.com`、`awesome-dsh-plugin.com` 均 200；`raw.githubusercontent.com` 被重置（只影响本机读图，不影响市场页面）。
