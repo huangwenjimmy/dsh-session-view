@@ -1,0 +1,26 @@
+# Market submission artifact.
+#
+# Target: github.com/awesome-dsh-plugin/awesome-dsh-plugin
+# Path:   data/plugins/<owner>__<repo>.yml
+#
+# Replace every <owner> / <repo> below with the public GitHub repository that
+# hosts this plugin. The file name must equal the slug the url produces:
+#   https://github.com/acme/dsh-session-view  ->  acme__dsh-session-view.yml
+#
+# CI checks (red X, no reviewer): file name == url slug; url is a
+# https://github.com/owner/repo link; category is in the allowed list;
+# description.en exists, is non-empty, and is a single line; icon/tarball, when
+# present, are GitHub-hosted and of the right file kind.
+#
+# Do not add comments to the real submission file: everything in the YAML is
+# data. This file is the working copy only.
+
+url: https://github.com/<owner>/<repo>
+name: <owner>/<repo>
+category: session
+description:
+  en: Session view panel that searches session content by relevance, groups sessions by workspace with open, rename, pin and archive actions, and keeps untouched titles summarized from the conversation.
+  zh: 会话视图面板：按相关度搜索会话内容，按工作区分组管理会话（打开、重命名、固定、归档），并让未手动命名的标题随对话持续总结。
+# Optional storefront tile: must be a GitHub-hosted raster (png/jpg/webp); the
+# repo keeps the source at assets/icon-180.png.
+icon: https://raw.githubusercontent.com/<owner>/<repo>/main/assets/icon-180.png

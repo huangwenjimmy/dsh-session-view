@@ -1,0 +1,38 @@
+# dsh-session-view: one bundle, three composition changes.
+#
+# 1) Full-text session search is opt-in in dsh-base (`openAt: never`). Turn it on
+#    with a durable derived index so the Web sidebar search and this plugin's
+#    session view can rank real message content instead of matching titles only.
+#    A config override replaces the row's complete config, so restate every field
+#    the row needs.
+- id: session-query-sqlite
+  name: '@deepseek-ai/dsh-session-query-sqlite'
+  config:
+    path: !!js dshHomePath('session-search.db')
+    openAt: first-search
+
+# 2) Titles: dsh-base mounts the first-prompt provider, which names a session once
+#    from its first message and never revisits it. Replace it with the
+#    all-prompts provider so the name keeps summarizing the conversation as new
+#    rounds arrive. A user rename still pins the title and stops automatic
+#    regeneration (the SessionTitleService contract).
+- id: session-title-llm
+  disabled: true
+- insert:
+    - id: session-view-title-all-prompts
+      name: '@deepseek-ai/dsh-session-title-all-prompts-llm'
+      config:
+        targetWords: 5
+        targetCjkCharacters: 10
+        # The all-prompts provider sends every eligible user message; the shipped
+        # 4096-byte cap would reject long conversations outright (the cap never
+        # truncates, it throws). Give it room for a real multi-round history.
+        maxInputBytes: 32768
+        maxOutputTokens: 256
+        timeoutMs: 60000
+
+# 3) The plugin itself: Host half serves /api/session-view, Client half renders
+#    the panel and the sidebar additions.
+- insert:
+    - id: session-view
+      name: '@local/dsh-session-view'

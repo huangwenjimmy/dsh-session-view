@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session view",
+    "description": "Adds a Session view panel to the sidebar. Search indexed session content — messages, tool calls, and tool results — with relevance-ranked hits, highlighted snippets, and Load more paging; browse sessions grouped by workspace; open, rename, pin, archive, or regenerate a title from one list; and see whether each title was typed by you or summarized by the model. The bundle also turns on full-text session search for the shipped sidebar search box, and swaps the first-prompt title provider for the conversation-following one, so a title you never edited is re-summarized as new rounds arrive. Cost and limits: title generation adds up to one extra model request per eligible prompt on the session's own route, and the first search builds a local index file that can take a moment. A title you typed stays pinned and is never overwritten unless you choose Regenerate anyway. Turning the bundle off restores the shipped first-prompt provider and the search-disabled default; the index file remains on disk.",
+    "detail": "docs/DETAIL.md"
+  }
+}
