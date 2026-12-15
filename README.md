@@ -114,6 +114,17 @@ plugin_manager set_plugin  target=include:session-view  enabled=true
 - 只想关掉全文检索 / 换回官方首轮标题：停用本 bundle 即可（它的两处组合改动属于同一补丁层，一起撤销）
 - 卸载：`plugin_manager remove_bundle  target=dsh-session-view`
 
+**发布改动（本机 git 传输到 github.com 不稳定时）**
+
+部分网络下 `github.com:443` 会超时，`git push` 报 `Failed to connect to github.com:443`，而 `api.github.com` 正常。此时用 REST API 提交，产物与本地提交**同一个 commit 对象**（同 SHA）：
+
+```sh
+git add -A && git commit -m "…"
+GH_TOKEN=<有 contents:write 的 token> node tools/sync-via-api.mjs <owner> <repo>
+```
+
+脚本只接受快进：当本地提交的父提交不是远端分支尖端时会拒绝执行，避免覆盖已发布历史。
+
 ## 6. 可调项
 
 | 位置 | 字段 | 默认 | 说明 |

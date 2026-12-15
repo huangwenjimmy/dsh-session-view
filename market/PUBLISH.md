@@ -16,8 +16,9 @@
 | 市场卡片图标 | ✅ `assets/icon-180.png`（180×180 PNG，GitHub 托管用） |
 | 目录条目 YAML | ✅ `market/data-plugins-entry.yml`（待填 owner/repo） |
 | PR 文案 | ✅ `market/PR.md` |
-| 公开 GitHub 仓库 | ❌ 需要你提供 owner/repo 并授权 |
-| GitHub 凭据 | ❌ 本机无 `gh`、无 credential helper、无 token |
+| 公开 GitHub 仓库 | ✅ `huangwenjimmy/dsh-session-view`（公开，单提交 `5170e19e`，本地与远端同一个对象） |
+| GitHub 凭据 | ✅ 经 Git Credential Manager 浏览器登录；本机 `github.com:443` 不稳定，发布走 REST API |
+| 目录 PR | ⬜ 待提交：`market/out/huangwenjimmy__dsh-session-view.yml` 放到 `data/plugins/` |
 | npm 账号 | ❌ `npm whoami` → `ENEEDAUTH`（可选路径，非必需） |
 
 网络实测：`registry.npmjs.org`、`github.com`、`api.github.com`、`awesome-dsh-plugin.com` 均 200；`raw.githubusercontent.com` 被重置（只影响本机读图，不影响市场页面）。
